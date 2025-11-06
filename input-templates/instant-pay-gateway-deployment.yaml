@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intant-pay-gateway-deployment
+spec:
+  replicas: #{Project.InstantPayGateway.Replicas}
+  selector:
+    matchLabels:
+      component: instant-pay-gateway-service
+  template:
+    metadata:
+      labels:
+        component: instant-pay-gateway-service
+    spec:
+      containers:
+        - name: instant-pay-gateway
+          image: #{Octopus.Action.Package[ghu-instant-pay-gateway].PackageId}:#{Octopus.Action.Package[ghu-instant-pay-gateway].PackageVersion}
+          ports:
+            - name: http-route
+              containerPort: #{Project.InstantPayGateway.Port}
